@@ -9,17 +9,17 @@ MATLAB implementation of the inverse kinematics of a 6-DOF Stewart Platform, cal
 
 The inverse kinematics equation is:
 
-\[
+$$
 L_i = \left\| P + R B_i - A_i \right\|
-\]
+$$
 
 Where:
 
-- \(L_i\): Length of actuator \(i\).
-- \(P\): Position vector of the moving platform.
-- \(R\): Rotation matrix of the moving platform.
-- \(B_i\): Platform attachment point in local coordinates.
-- \(A_i\): Base attachment point in global coordinates.
+- $L_i$: Length of actuator $i$.
+- $P$: Position vector of the moving platform.
+- $R$: Rotation matrix of the moving platform.
+- $B_i$: Platform attachment point in local coordinates.
+- $A_i$: Base attachment point in global coordinates.
 
 ## 3. Platform Geometry
 
@@ -27,8 +27,8 @@ The current illustrative geometry uses:
 
 | Parameter | Value |
 |---|---:|
-| Base radius (\(R_b\)) | 200 mm |
-| Platform radius (\(R_a\)) | 120 mm |
+| Base radius ($R_b$) | 200 mm |
+| Platform radius ($R_a$) | 120 mm |
 | Number of actuators | 6 |
 
 The base and platform attachment angles are defined in the MATLAB implementation.
@@ -37,21 +37,21 @@ The base and platform attachment angles are defined in the MATLAB implementation
 
 The platform position is defined by:
 
-\[
+$$
 P = [x\ y\ z]^T
-\]
+$$
 
 The orientation is defined using three angles:
 
-- \(\phi\): Rotation about Y-axis (pitch).
-- \(\theta\): Rotation about X-axis (roll).
-- \(\psi\): Rotation about Z-axis (yaw).
+- $\phi$: Rotation about Y-axis (pitch).
+- $\theta$: Rotation about X-axis (roll).
+- $\psi$: Rotation about Z-axis (yaw).
 
 The rotation convention is:
 
-\[
+$$
 R = R_z(\psi)R_y(\phi)R_x(\theta)
-\]
+$$
 
 Angles are expressed in degrees.
 
