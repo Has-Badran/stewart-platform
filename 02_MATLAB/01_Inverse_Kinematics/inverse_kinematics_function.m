@@ -1,5 +1,4 @@
-
-function L = inverseKinematics(A,B,P,R) 
+function L = inverse_kinematics_function(A,B,P,R)
 
 L = zeros(1,6);
 

@@ -39,7 +39,7 @@ R = [cosd(psi)*cosd(phi), ...
 
 %% 3. Inverse Kinematics Calculation
 
-L = inverseKinematics(A,B,P,R);
+L = inverse_kinematics_function(A,B,P,R);
 
 
 %% 4. Matrix Dimensions
@@ -77,7 +77,16 @@ disp('Independent verification:');
 disp(L_check);
 
 
-%% 7. Difference Between Calculations
+%% 7. Analytical Verification Using Cosine Law
+
+L_analytical = sqrt(Rb^2 + Ra^2 ...
+    - 2*Rb*Ra*cosd(30) + P(3)^2);
+
+disp('Analytical actuator length:');
+disp(L_analytical);
+
+
+%% 8. Difference Between Calculations
 
 disp('Difference between calculations:');
 disp(L_check - L);

@@ -36,7 +36,7 @@ R = [cosd(psi)*cosd(phi), ...
     cosd(phi)*cosd(theta)];
 %% 3. Inverse Kinematics Calculation
 
-L = inverseKinematics(A,B,P,R);
+L = inverse_kinematics_function(A,B,P,R);
 
 
 %% 4. Display Results
