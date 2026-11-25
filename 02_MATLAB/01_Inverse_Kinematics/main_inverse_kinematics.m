@@ -49,4 +49,3 @@ for i = 1:6
     fprintf('Actuator %d: %.2f mm\n', i, L(i));
 
 end
-
