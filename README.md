@@ -1,6 +1,6 @@
-# stewart-platform-gp
+# stewart-platform
 
-Graduation project: Stewart platform (hexapod), 6-DOF. GP1 theory documentation.
+Project: Stewart platform (hexapod), 6-DOF.
 
 ## Team
 - Hasan Badran
