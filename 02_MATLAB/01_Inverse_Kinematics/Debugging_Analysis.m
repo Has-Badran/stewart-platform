@@ -56,7 +56,7 @@ G = D + F;
 % This continues until all elements are stored.
 
 % Preallocation creates the array with its required size before the loop.
+
+L = zeros(1,6);
+
 % This avoids repeated memory allocation.
-
-actuator_lengths = zeros(1,6);
-
