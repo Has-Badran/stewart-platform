@@ -1,32 +1,33 @@
+
 %% 1. Geometry
 
-Rb = 200;
-Ra = 120;
+Rb = 2.6;
+Ra = 1.6;
 
-alpha = [0 60 120 180 240 300];
-beta = [30 90 150 210 270 330];
+alpha = [112 188 232 308 352 68];
+beta  = [44 136 164 256 284 16];
 
 A = [Rb*cosd(alpha);
-    Rb*sind(alpha);
-    zeros(1,6)];
+     Rb*sind(alpha);
+     zeros(1,6)];
 
 B = [Ra*cosd(beta);
-    Ra*sind(beta);
-    zeros(1,6)];
+     Ra*sind(beta);
+     zeros(1,6)];
 
 
 %% 2. Position
 
-P = [10; -5; 150];
+P = [0; 0; 3];
 
 
 %% 3. Orientation
 
-% in degrees
+% In degrees
 
-phi = 5;
-theta = -3;
-psi = 4;
+phi = 0;
+theta = 0;
+psi = 0;
 
 
 %% 4. Rotation Matrix
@@ -54,9 +55,7 @@ B_Global = P + R*B;
 L = zeros(1,6);
 
 for i = 1:6
-
     L(i) = norm(B_Global(:,i) - A(:,i));
-
 end
 
 
@@ -67,7 +66,7 @@ J = jacobian_function(A,B_Global,P);
 
 %% 8. Singularity Analysis
 
-% Characteristic Length (mm)
+% Characteristic Length (m)
 
 Lc = Ra;
 
@@ -76,11 +75,11 @@ results = singularity_analysis_function(J,Lc);
 
 %% 9. Display Results
 
-disp('------------');
-disp('TEST RESULTS');
-disp('------------');
+disp('------------------------------');
+disp('       TEST RESULTS');
+disp('------------------------------');
 
-disp('Actuator Lengths (mm):');
+disp('Actuator Lengths:');
 disp(L);
 
 disp('Jacobian Matrix:');
@@ -89,17 +88,32 @@ disp(J);
 disp('Jacobian Dimensions:');
 disp(size(J));
 
+disp('Scaled Jacobian Matrix:');
+disp(results.scaledJacobian);
+
 disp('Original Jacobian Determinant:');
-disp(results.detJ);
+fprintf('%.8f\n', results.detJ);
 
 disp('Scaled Jacobian Determinant:');
-disp(results.detJ_scaled);
+fprintf('%.8f\n', results.detJ_scaled);
+
+disp('Singular Values:');
+disp(results.singularValues);
+
+disp('Maximum Singular Value:');
+fprintf('%.8f\n', results.sigmaMax);
 
 disp('Minimum Singular Value:');
-fprintf('%.4f\n', results.sigmaMin);
+fprintf('%.8f\n', results.sigmaMin);
 
 disp('Condition Number:');
-disp(results.conditionNumber);
+fprintf('%.8f\n', results.conditionNumber);
+
+disp('Normalized Singular Value Ratio (eta):');
+fprintf('%.8f\n', results.eta);
+
+disp('Warning Threshold:');
+fprintf('%.4f\n', results.etaThreshold);
 
 disp('Singularity Status:');
 disp(results.status);
