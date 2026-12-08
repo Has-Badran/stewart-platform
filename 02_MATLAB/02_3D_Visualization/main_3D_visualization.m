@@ -1,8 +1,8 @@
 %% 1- Base Geometry
 
-Rb = 200;
+Rb = 2.4;
 
-alpha = [0 60 120 180 240 300];
+alpha = [112 188 232 308 352 68]; % alpha = [90+22, 210-22, 210+22,330-22, 330+22, 90-22];
 
 A = [Rb*cosd(alpha);
     Rb*sind(alpha);
@@ -11,9 +11,9 @@ A = [Rb*cosd(alpha);
 
 %% 2- Moving Platform Geometry
 
-Ra = 120;
+Ra = 1.6;
 
-beta = [30 90 150 210 270 330];
+beta = [44 136 164 256 284 16];  % beta = [30+14, 150-14, 150+14,270-14, 270+14, 30-14];
 
 B = [Ra*cosd(beta);
     Ra*sind(beta);
@@ -22,7 +22,7 @@ B = [Ra*cosd(beta);
 
 %% 3- Platform Pose
 
-P = [0; 0; 150];
+P = [0; 0; 3];
 
 phi = 0;
 theta = 0;
@@ -56,9 +56,9 @@ hBase = plot3(A(1,[1:6 1]), A(2,[1:6 1]), A(3,[1:6 1]), ...
 grid on;
 axis equal;
 
-xlabel('X (mm)');
-ylabel('Y (mm)');
-zlabel('Z (mm)');
+xlabel('X (m)');
+ylabel('Y (m)');
+zlabel('Z (m)');
 
 view(3);
 
@@ -86,18 +86,18 @@ end
 
 % New Platform Position
 
-X_new = -50;
-Y_new = 20;
-Z_new = 150;
+X_new = 0;
+Y_new = 0;
+Z_new = 3;
 
 P_new = [X_new; Y_new; Z_new];
 
 
 % New Platform Orientation
 
-phi_new = 10;
-theta_new = 5;
-psi_new = 15;
+phi_new = 0;
+theta_new = 0;
+psi_new = 0;
 
 R_new = [cosd(psi_new)*cosd(phi_new), ...
     cosd(psi_new)*sind(phi_new)*sind(theta_new)-sind(psi_new)*cosd(theta_new), ...
