@@ -1,11 +1,11 @@
 
 %% 1. Platform Geometry
 
-Rb = 200;
-Ra = 120;
+Rb = 2.6;
+Ra = 1.6;
 
-alpha = [0 60 120 180 240 300];
-beta = [30 90 150 210 270 330];
+alpha = [112 188 232 308 352 68];
+beta  = [44 136 164 256 284 16];
 
 A = [Rb*cosd(alpha);
     Rb*sind(alpha);
@@ -18,7 +18,7 @@ B = [Ra*cosd(beta);
 
 %% 2. Platform Pose
 
-P = [0; 0; 150];
+P = [0; 0; 3];
 
 phi = 0;
 theta = 0;

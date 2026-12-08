@@ -27,8 +27,8 @@ The current illustrative geometry uses:
 
 | Parameter | Value |
 |---|---:|
-| Base radius ($R_b$) | 200 mm |
-| Platform radius ($R_a$) | 120 mm |
+| Base radius ($R_b$) | 2.6 |
+| Platform radius ($R_a$) | 1.6 |
 | Number of actuators | 6 |
 
 The base and platform attachment angles are defined in the MATLAB implementation.

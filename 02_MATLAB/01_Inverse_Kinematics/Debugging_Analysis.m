@@ -24,7 +24,7 @@ wrong_size = size(B_Global_wrong);
 % Correction:
 % Define P as a 3x1 column vector.
 
-P = [30; 20; 130];
+P = [.5; .2; 2.5];
 
 B_Global = P + R*b;
 correct_size = size(B_Global);
@@ -32,15 +32,15 @@ correct_size = size(B_Global);
 
 % Calculate the correct vector length.
 
-a = [200; 0; 0];
+a = [2; 0; 0];
 
 actuator_length = norm(B_Global - a);
 
 
 % Additional implicit expansion example.
 
-D = [10 20 30];
-F = [1; 2; 3];
+D = [.05 .08 .11];
+F = [.2; .4; .6];
 
 G = D + F;
 
