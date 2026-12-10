@@ -1,8 +1,7 @@
-
 %% 1. Geometry
 
-Rb = 2.6;
-Ra = 1.6;
+Rb = 250;
+Ra = 200;
 
 alpha = [112 188 232 308 352 68];
 beta  = [44 136 164 256 284 16];
@@ -18,12 +17,11 @@ B = [Ra*cosd(beta);
 
 %% 2. Position
 
-P = [0; 0; 3];
+P = [0; 0; 450];
 
 
 %% 3. Orientation
 
-% In degrees
 
 phi = 0;
 theta = 0;
@@ -66,7 +64,7 @@ J = jacobian_function(A,B_Global,P);
 
 %% 8. Singularity Analysis
 
-% Characteristic Length (m)
+% Characteristic Length (mm)
 
 Lc = Ra;
 

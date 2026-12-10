@@ -1,9 +1,8 @@
 %% Test 1 - Original Pose
 
-% Geometry
 
-Rb = 2.6;
-Ra = 1.6;
+Rb = 250;
+Ra = 200;
 
 alpha = [112 188 232 308 352 68];
 beta  = [44 136 164 256 284 16];
@@ -17,14 +16,14 @@ B = [Ra*cosd(beta);
     zeros(1,6)];
 
 
-% Original Platform Pose
+% Original Pose
 
-P = [0; 0; 3];
+P = [0; 0; 450];
 
 R = eye(3);
 
 
-% Inverse Kinematics Results
+% Inverse Kinematics
 
 L = inverse_kinematics_function(A,B,P,R);
 
@@ -58,14 +57,13 @@ disp(Error);
 
 %% Test 2 - Translation Only
 
-% New Platform Position
 
-P_trans = [.5; -.8; 1.5];
+P_trans = [230; 360; 510];
 
 R_trans = eye(3);
 
 
-% Inverse Kinematics Results
+% Inverse Kinematics 
 
 L_trans = inverse_kinematics_function(A,B,P_trans,R_trans);
 
@@ -99,12 +97,10 @@ disp(Error_trans);
 
 %% Test 3 - Rotation Only
 
-% Platform Position
 
-P_rotation = [0; 0; 150];
+P_rotation = [0; 0; 450];
 
 
-% Platform Orientation
 
 phi_rotation = 10;
 theta_rotation = 5;
@@ -123,7 +119,7 @@ R_rotation = [cosd(psi_rotation)*cosd(phi_rotation), ...
     cosd(phi_rotation)*cosd(theta_rotation)];
 
 
-% Inverse Kinematics Results
+% Inverse Kinematics 
 
 L_rotation = inverse_kinematics_function(A,B,P_rotation,R_rotation);
 
@@ -157,12 +153,10 @@ disp(Error_rotation);
 
 %% Test 4 - Combined Translation and Rotation
 
-% Platform Position
 
-P_combined = [30; -20; 180];
+P_combined = [240; -130; 400];
 
 
-% Platform Orientation
 
 phi_combined = 10;
 theta_combined = 5;
@@ -181,7 +175,7 @@ R_combined = [cosd(psi_combined)*cosd(phi_combined), ...
     cosd(phi_combined)*cosd(theta_combined)];
 
 
-% Inverse Kinematics Results
+% Inverse Kinematics
 
 L_combined = inverse_kinematics_function(A,B,P_combined,R_combined);
 

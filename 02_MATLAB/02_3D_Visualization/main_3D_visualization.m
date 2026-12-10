@@ -1,8 +1,8 @@
 %% 1- Base Geometry
 
-Rb = 2.6;
+Rb = 250;
 
-alpha = [112 188 232 308 352 68]; % alpha = [90+22, 210-22, 210+22,330-22, 330+22, 90-22];
+alpha = [112 188 232 308 352 68]; % [90+22, 210-22, 210+22,330-22, 330+22, 90-22];
 
 A = [Rb*cosd(alpha);
     Rb*sind(alpha);
@@ -11,9 +11,9 @@ A = [Rb*cosd(alpha);
 
 %% 2- Moving Platform Geometry
 
-Ra = 1.6;
+Ra = 200;
 
-beta = [44 136 164 256 284 16];  % beta = [30+14, 150-14, 150+14,270-14, 270+14, 30-14];
+beta = [44 136 164 256 284 16];  % [30+14, 150-14, 150+14,270-14, 270+14, 30-14];
 
 B = [Ra*cosd(beta);
     Ra*sind(beta);
@@ -22,7 +22,7 @@ B = [Ra*cosd(beta);
 
 %% 3- Platform Pose
 
-P = [0; 0; 3];
+P = [0; 0; 450];
 
 phi = 0;
 theta = 0;
@@ -56,9 +56,9 @@ hBase = plot3(A(1,[1:6 1]), A(2,[1:6 1]), A(3,[1:6 1]), ...
 grid on;
 axis equal;
 
-xlabel('X (m)');
-ylabel('Y (m)');
-zlabel('Z (m)');
+xlabel('X (mm)');
+ylabel('Y (mm)');
+zlabel('Z (mm)');
 
 view(3);
 
@@ -88,7 +88,7 @@ end
 
 X_new = 0;
 Y_new = 0;
-Z_new = 3;
+Z_new = 450;
 
 P_new = [X_new; Y_new; Z_new];
 

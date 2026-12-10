@@ -1,8 +1,7 @@
+%% 1. Geometry
 
-%% 1. Platform Geometry
-
-Rb = 2.6;
-Ra = 1.6;
+Rb = 250;
+Ra = 200;
 
 alpha = [112 188 232 308 352 68];
 beta  = [44 136 164 256 284 16];
@@ -16,9 +15,9 @@ B = [Ra*cosd(beta);
     zeros(1,6)];
 
 
-%% 2. Platform Pose
+%% 2. Pose
 
-P = [0; 0; 3];
+P = [0; 0; 450];
 
 phi = 0;
 theta = 0;
@@ -37,7 +36,7 @@ R = [cosd(psi)*cosd(phi), ...
     cosd(phi)*cosd(theta)];
 
 
-%% 3. Inverse Kinematics Calculation
+%% 3. Inverse Kinematics
 
 L = inverse_kinematics_function(A,B,P,R);
 
